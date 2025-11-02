@@ -1,10 +1,9 @@
+'use client';
 import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
   SidebarHeader,
-  SidebarInset,
-  SidebarRail,
   SidebarFooter,
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
@@ -18,9 +17,8 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen w-full flex-col">
+    <div className="flex min-h-screen w-full flex-col bg-background">
       <Sidebar side="right" collapsible="icon">
-        <SidebarRail />
         <SidebarHeader>
           <div className="flex h-14 items-center px-4 lg:h-[60px] lg:px-6">
             <div className="flex items-center gap-2 font-semibold">
@@ -49,19 +47,23 @@ export default function DashboardLayout({
           </SidebarGroup>
         </SidebarContent>
         <SidebarFooter>
-            <Button variant="ghost" className="w-full justify-start gap-2">
-                <Settings className="h-4 w-4" />
-                <span className="group-data-[collapsible=icon]:hidden">الإعدادات</span>
-            </Button>
-            <Button variant="ghost" className="w-full justify-start gap-2">
-                <LogOut className="h-4 w-4" />
-                <span className="group-data-[collapsible=icon]:hidden">تسجيل الخروج</span>
-            </Button>
+          <Button variant="ghost" className="w-full justify-start gap-2">
+            <Settings className="h-4 w-4" />
+            <span className="group-data-[collapsible=icon]:hidden">
+              الإعدادات
+            </span>
+          </Button>
+          <Button variant="ghost" className="w-full justify-start gap-2">
+            <LogOut className="h-4 w-4" />
+            <span className="group-data-[collapsible=icon]:hidden">
+              تسجيل الخروج
+            </span>
+          </Button>
         </SidebarFooter>
       </Sidebar>
-      <div className="flex flex-col sm:ps-14">
+      <div className="flex flex-col md:mr-14">
         <Header />
-        <main className="flex flex-1 flex-col gap-4 bg-background p-4 sm:gap-8 sm:p-6">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6">
           {children}
         </main>
       </div>
