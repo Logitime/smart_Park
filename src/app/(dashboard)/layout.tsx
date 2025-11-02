@@ -59,10 +59,10 @@ export default function DashboardLayout({
             </Button>
         </SidebarFooter>
       </Sidebar>
-      <div className="flex flex-col sm:gap-4 sm:py-4 sm:ps-14">
-        <main className="flex flex-1 flex-col gap-4 bg-background sm:gap-8">
-          <Header />
-          <div className="p-4 sm:px-6 sm:py-0">{children}</div>
+      <div className="flex flex-col sm:ps-14">
+        <Header />
+        <main className="flex flex-1 flex-col gap-4 bg-background p-4 sm:gap-8 sm:p-6">
+          {children}
         </main>
       </div>
     </div>
