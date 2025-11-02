@@ -61,7 +61,7 @@ export default function DashboardLayout({
           </Button>
         </SidebarFooter>
       </Sidebar>
-      <div className="flex flex-1 flex-col md:mr-14">
+      <div className="flex flex-1 flex-col md:mr-[3rem]">
         <Header />
         <main className="flex-1 overflow-y-auto p-4 sm:p-6">
           {children}
