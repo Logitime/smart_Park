@@ -5,6 +5,7 @@ import {
   SidebarGroup,
   SidebarHeader,
   SidebarFooter,
+  SidebarInset,
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { Header } from '@/components/layout/header';
@@ -17,7 +18,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen w-full bg-background">
+    <>
       <Sidebar side="right" collapsible="icon">
         <SidebarHeader>
           <div className="flex h-14 items-center px-4 lg:h-[60px] lg:px-6">
@@ -61,12 +62,12 @@ export default function DashboardLayout({
           </Button>
         </SidebarFooter>
       </Sidebar>
-      <div className="flex flex-1 flex-col md:mr-[3rem]">
+      <SidebarInset>
         <Header />
         <main className="flex-1 overflow-y-auto p-4 sm:p-6">
           {children}
         </main>
-      </div>
-    </div>
+      </SidebarInset>
+    </>
   );
 }
