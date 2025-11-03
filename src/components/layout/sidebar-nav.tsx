@@ -3,10 +3,6 @@
 import {
   SidebarMenu,
   SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarMenuSub,
-  SidebarMenuSubItem,
-  SidebarMenuSubButton,
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
@@ -15,15 +11,18 @@ import {
   Users,
   BarChart3,
   Monitor,
+  ArrowRightLeft,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { SidebarMenuButton } from '@/components/ui/sidebar';
 
 const menuItems = [
   { href: '/', label: 'لوحة التحكم', icon: LayoutDashboard },
   { href: '/cashier', label: 'الكاشير', icon: Receipt },
   { href: '/operator', label: 'المشغل', icon: CarFront },
   { href: '/parkers', label: 'المشتركون', icon: Users },
+  { href: '/transactions', label: 'المعاملات', icon: ArrowRightLeft },
   { href: '/reports', label: 'التقارير', icon: BarChart3 },
   { href: '/kiosk', label: 'الكشك', icon: Monitor },
 ];

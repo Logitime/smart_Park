@@ -103,3 +103,22 @@ export const occupancyData = [
   { time: '20:00', occupancy: 65 },
   { time: '22:00', occupancy: 40 },
 ];
+
+export type Transaction = {
+  id: string;
+  ticketId: string;
+  amount: number;
+  paymentMethod: 'cash' | 'card';
+  timestamp: string;
+  cashierName: string;
+};
+
+export const transactions: Transaction[] = [
+  { id: 'txn_1', ticketId: 'T-2345', amount: 25.00, paymentMethod: 'card', timestamp: '2024-05-28T14:30:00Z', cashierName: 'نورة' },
+  { id: 'txn_2', ticketId: 'T-2346', amount: 15.50, paymentMethod: 'cash', timestamp: '2024-05-28T14:32:15Z', cashierName: 'نورة' },
+  { id: 'txn_3', ticketId: 'T-2347', amount: 40.00, paymentMethod: 'card', timestamp: '2024-05-28T14:45:30Z', cashierName: 'محمد' },
+  { id: 'txn_4', ticketId: 'T-2348', amount: 5.00, paymentMethod: 'cash', timestamp: '2024-05-28T14:50:05Z', cashierName: 'نورة' },
+  { id: 'txn_5', ticketId: 'T-2349', amount: 65.25, paymentMethod: 'card', timestamp: '2024-05-28T15:01:40Z', cashierName: 'محمد' },
+  { id: 'txn_6', ticketId: 'T-2350', amount: 10.00, paymentMethod: 'cash', timestamp: '2024-05-28T15:10:22Z', cashierName: 'نورة' },
+  { id: 'txn_7', ticketId: 'T-2351', amount: 30.00, paymentMethod: 'card', timestamp: '2024-05-28T15:12:55Z', cashierName: 'سارة' },
+];

@@ -3,6 +3,7 @@ import { RevenueCard } from "@/components/dashboard/revenue-card"
 import { OccupancyChart } from "@/components/dashboard/occupancy-chart"
 import { GateControl } from "@/components/dashboard/gate-control"
 import { OccupancyPrediction } from "@/components/dashboard/occupancy-prediction"
+import { RecentTransactions } from "@/components/dashboard/recent-transactions"
 
 export default function DashboardPage() {
   return (
@@ -39,6 +40,7 @@ export default function DashboardPage() {
         </div>
         <div className="grid auto-rows-max items-start gap-4 lg:gap-8">
           <GateControl />
+          <RecentTransactions />
         </div>
       </div>
       <div className="grid gap-4 md:gap-8">
