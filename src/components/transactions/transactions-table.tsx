@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import {
   Table,
   TableBody,
@@ -35,6 +36,19 @@ const paymentMethodText = {
     card: 'بطاقة',
     cash: 'نقدي',
 };
+
+// Component to safely render dates on the client
+function ClientSideDate({ timestamp }: { timestamp: string }) {
+  const [dateString, setDateString] = useState('');
+
+  useEffect(() => {
+    setDateString(new Date(timestamp).toLocaleString('ar-SA'));
+  }, [timestamp]);
+
+  // Return a placeholder or null during server-side rendering and initial client-side render
+  return <>{dateString || null}</>;
+}
+
 
 export function TransactionsTable() {
   return (
@@ -73,7 +87,7 @@ export function TransactionsTable() {
                 </TableCell>
                 <TableCell className="hidden md:table-cell">{transaction.cashierName}</TableCell>
                 <TableCell className="hidden md:table-cell">
-                  {new Date(transaction.timestamp).toLocaleString('ar-SA')}
+                  <ClientSideDate timestamp={transaction.timestamp} />
                 </TableCell>
                 <TableCell>
                   <DropdownMenu>
