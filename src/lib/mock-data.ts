@@ -122,3 +122,22 @@ export const transactions: Transaction[] = [
   { id: 'txn_6', ticketId: 'T-2350', amount: 10.00, paymentMethod: 'cash', timestamp: '2024-05-28T15:10:22Z', cashierName: 'نورة' },
   { id: 'txn_7', ticketId: 'T-2351', amount: 30.00, paymentMethod: 'card', timestamp: '2024-05-28T15:12:55Z', cashierName: 'سارة' },
 ];
+
+
+export type CashierShift = {
+  id: string;
+  cashierName: string;
+  shiftStart: string;
+  shiftEnd: string;
+  transactionsCount: number;
+  cashCollected: number;
+  cardCollected: number;
+  totalCollected: number;
+};
+
+export const cashierShifts: CashierShift[] = [
+    { id: 'shift_1', cashierName: 'نورة', shiftStart: '2024-05-28T08:00:00Z', shiftEnd: '2024-05-28T16:00:00Z', transactionsCount: 32, cashCollected: 450.50, cardCollected: 850.00, totalCollected: 1300.50 },
+    { id: 'shift_2', cashierName: 'محمد', shiftStart: '2024-05-28T08:00:00Z', shiftEnd: '2024-05-28T16:00:00Z', transactionsCount: 28, cashCollected: 320.00, cardCollected: 1120.25, totalCollected: 1440.25 },
+    { id: 'shift_3', cashierName: 'سارة', shiftStart: '2024-05-28T16:00:00Z', shiftEnd: '2024-05-29T00:00:00Z', transactionsCount: 41, cashCollected: 610.75, cardCollected: 980.50, totalCollected: 1591.25 },
+    { id: 'shift_4', cashierName: 'عبدالله', shiftStart: '2024-05-28T16:00:00Z', shiftEnd: '2024-05-29T00:00:00Z', transactionsCount: 35, cashCollected: 550.00, cardCollected: 760.00, totalCollected: 1310.00 },
+];
