@@ -63,6 +63,7 @@ export type Gate = {
   status: 'online' | 'offline';
   gateStatus: 'open' | 'closed';
   sensorStatus: 'clear' | 'blocked';
+  zoneId?: string;
 };
 
 export const gates: Gate[] = [
@@ -72,6 +73,7 @@ export const gates: Gate[] = [
     status: 'online',
     gateStatus: 'closed',
     sensorStatus: 'clear',
+    zoneId: 'zone_1'
   },
   {
     id: 'gate_2',
@@ -79,6 +81,7 @@ export const gates: Gate[] = [
     status: 'online',
     gateStatus: 'closed',
     sensorStatus: 'clear',
+     zoneId: 'zone_1'
   },
   {
     id: 'gate_3',
@@ -86,6 +89,7 @@ export const gates: Gate[] = [
     status: 'offline',
     gateStatus: 'closed',
     sensorStatus: 'blocked',
+     zoneId: 'zone_vip'
   },
 ];
 
@@ -140,4 +144,60 @@ export const cashierShifts: CashierShift[] = [
     { id: 'shift_2', cashierName: 'محمد', shiftStart: '2024-05-28T08:00:00Z', shiftEnd: '2024-05-28T16:00:00Z', transactionsCount: 28, cashCollected: 320.00, cardCollected: 1120.25, totalCollected: 1440.25 },
     { id: 'shift_3', cashierName: 'سارة', shiftStart: '2024-05-28T16:00:00Z', shiftEnd: '2024-05-29T00:00:00Z', transactionsCount: 41, cashCollected: 610.75, cardCollected: 980.50, totalCollected: 1591.25 },
     { id: 'shift_4', cashierName: 'عبدالله', shiftStart: '2024-05-28T16:00:00Z', shiftEnd: '2024-05-29T00:00:00Z', transactionsCount: 35, cashCollected: 550.00, cardCollected: 760.00, totalCollected: 1310.00 },
+];
+
+export type SystemUser = {
+  id: string;
+  name: string;
+  role: 'admin' | 'cashier' | 'operator';
+  email: string;
+  status: 'active' | 'inactive';
+};
+
+export const systemUsers: SystemUser[] = [
+    { id: 'sys_usr_1', name: 'علي الأحمد', role: 'admin', email: 'ali.admin@example.com', status: 'active' },
+    { id: 'sys_usr_2', name: 'نورة', role: 'cashier', email: 'noura.c@example.com', status: 'active' },
+    { id: 'sys_usr_3', name: 'محمد', role: 'cashier', email: 'mohammed.c@example.com', status: 'active' },
+    { id: 'sys_usr_4', name: 'حسن', role: 'operator', email: 'hasan.o@example.com', status: 'inactive' },
+];
+
+export type Fee = {
+    id: string;
+    name: string;
+    description: string;
+    price: number;
+    type: 'hourly' | 'daily' | 'subscriber';
+};
+
+export const fees: Fee[] = [
+    { id: 'fee_1', name: 'سعر الساعة', description: 'للوقوف قصير الأمد', price: 10, type: 'hourly' },
+    { id: 'fee_2', name: 'سعر اليوم الكامل', description: 'وقوف لمدة 24 ساعة', price: 50, type: 'daily' },
+    { id: 'fee_3', name: 'اشتراك شهري', description: 'للمشتركين', price: 300, type: 'subscriber' },
+];
+
+export type Zone = {
+    id: string;
+    name: string;
+    capacity: number;
+    feeId: string;
+};
+
+export const zones: Zone[] = [
+    { id: 'zone_1', name: 'المنطقة العامة', capacity: 300, feeId: 'fee_1' },
+    { id: 'zone_vip', name: 'منطقة كبار الشخصيات', capacity: 50, feeId: 'fee_2' },
+    { id: 'zone_emp', name: 'منطقة الموظفين', capacity: 100, feeId: 'fee_3' },
+];
+
+export type Shift = {
+    id: string;
+    name: string;
+    startTime: string;
+    endTime: string;
+    days: string[];
+};
+
+export const shifts: Shift[] = [
+    { id: 'shift_1', name: 'الوردية الصباحية', startTime: '08:00', endTime: '16:00', days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'] },
+    { id: 'shift_2', name: 'الوردية المسائية', startTime: '16:00', endTime: '00:00', days: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'] },
+    { id: 'shift_3', name: 'وردية نهاية الأسبوع', startTime: '10:00', endTime: '22:00', days: ['الجمعة', 'السبت'] },
 ];

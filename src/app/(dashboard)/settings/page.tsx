@@ -1,92 +1,85 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
 import {
   Card,
-  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-  CardFooter
 } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Separator } from '@/components/ui/separator';
-import { useToast } from '@/hooks/use-toast';
-import { Ticket, CarFront, ScanFace } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { GeneralSettings } from '@/components/settings/general-settings';
+import { FeesSettings } from '@/components/settings/fees-settings';
+import { UsersSettings } from '@/components/settings/users-settings';
+import { GatesSettings } from '@/components/settings/gates-settings';
+import { ShiftsSettings } from '@/components/settings/shifts-settings';
+import { ZonesSettings } from '@/components/settings/zones-settings';
+import {
+  Settings,
+  DollarSign,
+  Users,
+  DoorOpen,
+  Clock,
+  Map,
+} from 'lucide-react';
 
 export default function SettingsPage() {
-  const { toast } = useToast();
-
-  const handleSave = (event: React.FormEvent) => {
-    event.preventDefault();
-    toast({
-        title: 'تم الحفظ',
-        description: 'تم حفظ الإعدادات بنجاح.',
-    });
-  };
-
   return (
     <div className="grid flex-1 items-start gap-4 md:gap-8">
-      <form onSubmit={handleSave}>
-        <Card>
-          <CardHeader>
-            <CardTitle>الإعدادات</CardTitle>
-            <CardDescription>
-              إدارة إعدادات النظام والتفضيلات العامة.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-8">
-            <div className="space-y-4">
-              <h3 className="text-lg font-medium">طريقة الدخول الأساسية</h3>
-              <RadioGroup defaultValue="ticket" name="recognitionMethod">
-                <div className="grid gap-4 md:grid-cols-3">
-                  <Label htmlFor="method-ticket" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                    <RadioGroupItem value="ticket" id="method-ticket" className="sr-only" />
-                    <Ticket className="mb-3 h-6 w-6" />
-                    تذكرة / QR Code
-                  </Label>
-                  <Label htmlFor="method-lpr" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                    <RadioGroupItem value="lpr" id="method-lpr" className="sr-only" />
-                    <CarFront className="mb-3 h-6 w-6" />
-                    لوحة الترخيص
-                  </Label>
-                   <Label htmlFor="method-face" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
-                    <RadioGroupItem value="face" id="method-face" className="sr-only" />
-                    <ScanFace className="mb-3 h-6 w-6" />
-                    التعرف على الوجه
-                  </Label>
-                </div>
-              </RadioGroup>
-            </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>الإعدادات</CardTitle>
+          <CardDescription>
+            إدارة إعدادات النظام والتفضيلات العامة.
+          </CardDescription>
+        </CardHeader>
+      </Card>
+      <Tabs defaultValue="general" className="w-full">
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-6">
+          <TabsTrigger value="general">
+            <Settings className="me-2 h-4 w-4" />
+            عام
+          </TabsTrigger>
+          <TabsTrigger value="fees">
+            <DollarSign className="me-2 h-4 w-4" />
+            الرسوم
+          </TabsTrigger>
+          <TabsTrigger value="users">
+            <Users className="me-2 h-4 w-4" />
+            المستخدمون
+          </TabsTrigger>
+          <TabsTrigger value="gates">
+            <DoorOpen className="me-2 h-4 w-4" />
+            البوابات
+          </TabsTrigger>
+          <TabsTrigger value="shifts">
+            <Clock className="me-2 h-4 w-4" />
+            الورديات
+          </TabsTrigger>
+          <TabsTrigger value="zones">
+            <Map className="me-2 h-4 w-4" />
+            المناطق
+          </TabsTrigger>
+        </TabsList>
 
-            <Separator />
-            
-            <div className="space-y-4">
-                <h3 className="text-lg font-medium">الإعدادات العامة</h3>
-                <div className="grid gap-4 md:grid-cols-2">
-                    <div className="space-y-2">
-                        <Label htmlFor="companyName">اسم الشركة</Label>
-                        <Input id="companyName" defaultValue="ParkPay" />
-                    </div>
-                    <div className="space-y-2">
-                        <Label htmlFor="currency">العملة</Label>
-                        <Input id="currency" defaultValue="ريال" />
-                    </div>
-                     <div className="space-y-2">
-                        <Label htmlFor="vatRate">نسبة ضريبة القيمة المضافة (%)</Label>
-                        <Input id="vatRate" type="number" defaultValue="15" />
-                    </div>
-                </div>
-            </div>
-
-          </CardContent>
-          <CardFooter>
-            <Button type="submit">حفظ التغييرات</Button>
-          </CardFooter>
-        </Card>
-      </form>
+        <TabsContent value="general">
+          <GeneralSettings />
+        </TabsContent>
+        <TabsContent value="fees">
+          <FeesSettings />
+        </TabsContent>
+        <TabsContent value="users">
+          <UsersSettings />
+        </TabsContent>
+        <TabsContent value="gates">
+          <GatesSettings />
+        </TabsContent>
+        <TabsContent value="shifts">
+          <ShiftsSettings />
+        </TabsContent>
+        <TabsContent value="zones">
+          <ZonesSettings />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
