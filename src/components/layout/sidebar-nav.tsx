@@ -12,6 +12,7 @@ import {
   BarChart3,
   Monitor,
   ArrowRightLeft,
+  Settings,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -24,6 +25,7 @@ const menuItems = [
   { href: '/parkers', label: 'المشتركون', icon: Users },
   { href: '/transactions', label: 'المعاملات', icon: ArrowRightLeft },
   { href: '/reports', label: 'التقارير', icon: BarChart3 },
+  { href: '/settings', label: 'الإعدادات', icon: Settings },
   { href: '/kiosk', label: 'الكشك', icon: Monitor },
 ];
 

@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Header } from '@/components/layout/header';
 import { SidebarNav } from '@/components/layout/sidebar-nav';
 import { LogOut, Settings } from 'lucide-react';
+import Link from 'next/link';
 
 export default function DashboardLayout({
   children,
@@ -48,11 +49,13 @@ export default function DashboardLayout({
           </SidebarGroup>
         </SidebarContent>
         <SidebarFooter>
-          <Button variant="ghost" className="w-full justify-start gap-2">
-            <Settings className="h-4 w-4" />
-            <span className="group-data-[collapsible=icon]:hidden">
-              الإعدادات
-            </span>
+          <Button variant="ghost" className="w-full justify-start gap-2" asChild>
+            <Link href="/settings">
+              <Settings className="h-4 w-4" />
+              <span className="group-data-[collapsible=icon]:hidden">
+                الإعدادات
+              </span>
+            </Link>
           </Button>
           <Button variant="ghost" className="w-full justify-start gap-2">
             <LogOut className="h-4 w-4" />
