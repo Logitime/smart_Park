@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -28,12 +29,16 @@ import { MoreHorizontal, Mail, Edit } from 'lucide-react';
 import { parkers, type Parker } from '@/lib/mock-data';
 import { EmailGenerator } from './email-generator';
 
-export function ParkersTable() {
-  const [selectedParker, setSelectedParker] = useState<Parker | null>(null);
+type ParkersTableProps = {
+  onEditParker: (parker: Parker) => void;
+};
+
+export function ParkersTable({ onEditParker }: ParkersTableProps) {
+  const [selectedParkerForEmail, setSelectedParkerForEmail] = useState<Parker | null>(null);
   const [isEmailGeneratorOpen, setIsEmailGeneratorOpen] = useState(false);
 
   const handleSendEmail = (parker: Parker) => {
-    setSelectedParker(parker);
+    setSelectedParkerForEmail(parker);
     setIsEmailGeneratorOpen(true);
   };
   
@@ -110,7 +115,7 @@ export function ParkersTable() {
                           <Mail className="me-2 h-4 w-4" />
                           <span>إرسال بريد إلكتروني</span>
                         </DropdownMenuItem>
-                        <DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => onEditParker(parker)}>
                            <Edit className="me-2 h-4 w-4" />
                           <span>تعديل</span>
                         </DropdownMenuItem>
@@ -124,9 +129,9 @@ export function ParkersTable() {
         </CardContent>
       </Card>
 
-      {selectedParker && (
+      {selectedParkerForEmail && (
         <EmailGenerator
-          parker={selectedParker}
+          parker={selectedParkerForEmail}
           isOpen={isEmailGeneratorOpen}
           setIsOpen={setIsEmailGeneratorOpen}
         />
