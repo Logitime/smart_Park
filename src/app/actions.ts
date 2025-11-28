@@ -1,3 +1,4 @@
+
 'use server';
 
 import { generateParkerEmail, GenerateParkerEmailInput } from '@/ai/flows/generate-parker-email';
@@ -91,4 +92,58 @@ export async function readGateSensor(gateId: string) {
   const status = Math.random() > 0.8 ? 'blocked' : 'clear'; // 20% chance of being blocked
   console.log(`Sensor for gate '${gateId}' reads: ${status}.`);
   return { success: true, status };
+}
+
+/**
+ * Simulates recognizing a face using a 3rd party API.
+ * @param imageDataUri - The image data URI captured from the camera.
+ * @returns A success or error message with mock session data.
+ */
+export async function recognizeFace(imageDataUri: string) {
+    console.log('Sending face image for recognition...');
+    await sleep(2000); // Simulate API latency
+
+    if (Math.random() < 0.2) { // 20% chance of failure
+        console.error('Face recognition failed.');
+        return { success: false, error: 'لم يتم التعرف على الوجه. يرجى المحاولة مرة أخرى.' };
+    }
+
+    const mockData = {
+        id: 'face_123',
+        identifier: 'أحمد المحمد',
+        entryTime: '09:15 ص',
+        duration: '5 ساعات و 30 دقيقة',
+        amountDue: 75.0,
+        entryImageUrl: 'https://picsum.photos/seed/face-entry/600/400',
+    };
+    
+    console.log('Face recognized successfully:', mockData.identifier);
+    return { success: true, data: mockData };
+}
+
+/**
+ * Simulates recognizing a license plate using a 3rd party API.
+ * @param imageDataUri - The image data URI captured from the camera.
+ * @returns A success or error message with mock session data.
+ */
+export async function recognizeLPR(imageDataUri: string) {
+    console.log('Sending LPR image for recognition...');
+    await sleep(1500); // Simulate API latency
+
+    if (Math.random() < 0.15) { // 15% chance of failure
+        console.error('LPR recognition failed.');
+        return { success: false, error: 'لم يتم التعرف على لوحة الترخيص. يرجى المحاولة مرة أخرى.' };
+    }
+    
+    const mockData = {
+        id: 'lpr_456',
+        identifier: 'ب ق ر 456',
+        entryTime: '11:45 ص',
+        duration: 'ساعتان و 45 دقيقة',
+        amountDue: 30.0,
+        entryImageUrl: 'https://picsum.photos/seed/lpr-entry/600/400',
+    };
+    
+    console.log('LPR recognized successfully:', mockData.identifier);
+    return { success: true, data: mockData };
 }
