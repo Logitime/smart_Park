@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useTransition } from 'react';
@@ -48,6 +49,25 @@ export function GateControl() {
       }
     });
   };
+  
+  const handleSensorRead = (gateId: string) => {
+    startTransition(async () => {
+      const result = await readGateSensor(gateId);
+       if (result.success) {
+        setGates(prev =>
+          prev.map(g =>
+            g.id === gateId ? { ...g, sensorStatus: result.status as Gate['sensorStatus'] } : g
+          )
+        );
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'خطأ',
+          description: result.error,
+        });
+      }
+    });
+  }
 
   return (
     <Card>
@@ -108,10 +128,10 @@ export function GateControl() {
                     {gate.gateStatus === 'open' ? <CheckCircle2 className="h-4 w-4 text-green-500" /> : <XCircle className="h-4 w-4 text-red-500" />}
                     <span>حالة البوابة: {gate.gateStatus === 'open' ? 'مفتوحة' : 'مغلقة'}</span>
                 </div>
-                <div className="flex items-center gap-2">
+                 <button onClick={() => handleSensorRead(gate.id)} className="flex items-center gap-2 hover:text-foreground transition-colors" disabled={isPending}>
                     {gate.sensorStatus === 'clear' ? <Circle className="h-4 w-4 text-green-500" /> : <ShieldAlert className="h-4 w-4 text-yellow-500" />}
                     <span>المستشعر: {gate.sensorStatus === 'clear' ? 'خالٍ' : 'عائق'}</span>
-                </div>
+                </button>
             </div>
             {index < gates.length - 1 && <Separator className="mt-6" />}
           </div>
@@ -120,3 +140,5 @@ export function GateControl() {
     </Card>
   );
 }
+
+    

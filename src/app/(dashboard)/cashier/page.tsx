@@ -138,9 +138,9 @@ export default function CashierPage() {
     <div className="grid flex-1 items-start gap-4 md:gap-8">
       <Card className="max-w-3xl mx-auto w-full">
         <CardHeader>
-          <CardTitle>واجهة الكاشير</CardTitle>
+          <CardTitle>كشك الكاشير</CardTitle>
           <CardDescription>
-            إدارة المدفوعات والمعاملات للمركبات المغادرة.
+            واجهة مخصصة للكاشير لإدارة عمليات الدفع وخروج المركبات.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -309,3 +309,5 @@ export default function CashierPage() {
     </div>
   );
 }
+
+    
